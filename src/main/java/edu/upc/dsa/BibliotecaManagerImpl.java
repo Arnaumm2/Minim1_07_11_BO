@@ -1,7 +1,6 @@
-package edu;
-import edu.models.Lector;
-import edu.models.Llibre;
-import edu.models.Prestec;
+package edu.upc.dsa;
+import edu.upc.dsa.models.*;
+
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 
@@ -81,7 +80,10 @@ public class BibliotecaManagerImpl implements BibliotecaManager {
             throw new IllegalStateException("Sense exemplars disponibles");
         }
         llibre.setExemplarsDisponibles(llibre.getExemplarsDisponibles() - 1);
-        Prestec prestec = new Prestec(idPrestec,idLector, isbn, LocalDate.now(), LocalDate.now().plusDays(14), "En Tràmit");
+        String dataPrestec = java.time.LocalDate.now().toString();
+        String dataDevolucio = java.time.LocalDate.now().plusDays(14).toString();
+
+        Prestec prestec = new Prestec(idPrestec, idLector, isbn, dataPrestec, dataDevolucio, "En tràmit");
         prestecs.add(prestec);
 
         logger.info("Préstec creat: "+ prestec.toString());

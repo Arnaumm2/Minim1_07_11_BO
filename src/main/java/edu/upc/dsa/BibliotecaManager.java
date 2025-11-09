@@ -1,6 +1,6 @@
-package edu;
+package edu.upc.dsa;
 
-import edu.models.*;
+import edu.upc.dsa.models.*;
 import java.util.List;
 import java.util.Map;
 
@@ -11,7 +11,7 @@ public interface BibliotecaManager {
 
     void catalogarLlibre();
 
-    void prestarLlibre(String idPrestec, String idLector, String idLlibre);
+    void prestarLlibre(String idPrestec, String idLector, String isbnLlibre);
 
     List<Prestec> consultarPrestecsLector(String idLector);
     void clear();
